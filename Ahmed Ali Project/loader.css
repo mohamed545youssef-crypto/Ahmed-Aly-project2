@@ -1,0 +1,678 @@
+/*=============================
+      PREMIUM LOADER
+=============================*/
+:root{
+    --bg:#050816;
+    --bg2:#0b1023;
+    --primary:#7c3aed;
+    --primary2:#a855f7;
+    --white:#ffffff;
+}
+
+#loader{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(160deg,var(--bg),var(--bg2));
+    z-index:999999;
+}
+
+/*=============================
+        BACKGROUND
+=============================*/
+
+.bg{
+    position:absolute;
+    width:150%;
+    height:150%;
+    background:
+    radial-gradient(circle at 20% 20%,rgba(124,58,237,.25),transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(168,85,247,.20),transparent 45%),
+    radial-gradient(circle at center,rgba(255,255,255,.04),transparent 70%);
+    animation:bgFloat 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgFloat{
+
+    from{
+        transform:scale(1) rotate(0deg);
+    }
+
+    to{
+        transform:scale(1.15) rotate(10deg);
+    }
+
+}
+
+/*=============================
+          GLASS ORB
+=============================*/
+
+.orb{
+
+    position:absolute;
+
+    width:170px;
+    height:170px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(circle at 30% 30%,
+
+    rgba(255,255,255,.95),
+
+    rgba(255,255,255,.45) 18%,
+
+    rgba(168,85,247,.85) 45%,
+
+    rgba(80,25,170,1) 100%);
+
+    box-shadow:
+
+    0 0 25px rgba(124,58,237,.5),
+
+    0 0 70px rgba(124,58,237,.5),
+
+    inset 0 0 30px rgba(255,255,255,.18);
+
+    animation:
+
+    orbFloat 4s ease-in-out infinite,
+
+    orbGlow 2.5s ease-in-out infinite;
+
+    backdrop-filter:blur(20px);
+
+}
+
+/* انعكاس */
+
+.orb::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    top:28px;
+
+    left:35px;
+
+    background:rgba(255,255,255,.7);
+
+    filter:blur(8px);
+
+}
+
+.orb::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:8px;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.18);
+
+}
+
+/* =====================
+    MARKET ARROW
+===================== */
+
+.market-arrow{
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:2;
+
+    animation:arrowFloat 2.5s ease-in-out infinite;
+
+}
+
+.market-arrow svg{
+
+    width:180px;
+
+    height:180px;
+
+    overflow:visible;
+
+}
+
+.market-arrow path{
+
+    fill:none;
+
+    stroke:#9F67FF;
+
+    stroke-width:6;
+
+    stroke-linecap:round;
+
+    stroke-linejoin:round;
+
+    stroke-dasharray:300;
+
+    stroke-dashoffset:300;
+
+    filter:
+
+    drop-shadow(0 0 10px #8B5CF6)
+
+    drop-shadow(0 0 20px #7C3AED);
+
+    animation:
+
+    drawArrow 2s ease forwards,
+
+    pulseArrow 2s infinite;
+
+}
+
+.market-arrow polyline{
+
+    fill:none;
+
+    stroke:#ffffff;
+
+    stroke-width:6;
+
+    stroke-linecap:round;
+
+    stroke-linejoin:round;
+
+    stroke-dasharray:60;
+
+    stroke-dashoffset:60;
+
+    animation:
+
+    drawArrow 2s ease forwards;
+
+}
+
+@keyframes drawArrow{
+
+    to{
+
+        stroke-dashoffset:0;
+
+    }
+
+}
+
+@keyframes arrowFloat{
+
+    0%,100%{
+
+        transform:translateY(-8px);
+
+    }
+
+    50%{
+
+        transform:translateY(10px);
+
+    }
+
+}
+
+@keyframes pulseArrow{
+
+    0%,100%{
+
+        opacity:.7;
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+}
+
+@keyframes orbFloat{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-15px);
+
+    }
+
+}
+
+@keyframes orbGlow{
+
+    0%,100%{
+
+        box-shadow:
+
+        0 0 20px rgba(124,58,237,.5),
+
+        0 0 60px rgba(124,58,237,.45);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+        0 0 40px rgba(124,58,237,.9),
+
+        0 0 120px rgba(168,85,247,.8);
+
+    }
+
+}
+
+/*==============================
+      STOCK MARKET GRAPH
+===============================*/
+
+.market-bg{
+
+position:absolute;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:1;
+
+opacity:.18;
+
+overflow:hidden;
+
+}
+
+.market-bg svg{
+
+width:90%;
+
+max-width:1200px;
+
+height:auto;
+
+animation:graphFloat 6s ease-in-out infinite;
+
+}
+
+.market-bg path{
+
+fill:none;
+
+stroke:#8B5CF6;
+
+stroke-width:14;
+
+stroke-linecap:round;
+
+stroke-linejoin:round;
+
+stroke-dasharray:2200;
+
+stroke-dashoffset:2200;
+
+filter:
+
+drop-shadow(0 0 12px #8B5CF6)
+
+drop-shadow(0 0 30px #7C3AED);
+
+animation:
+
+drawGraph 2.5s ease forwards,
+
+graphGlow 3s ease-in-out infinite;
+
+}
+
+.market-bg polyline{
+
+fill:none;
+
+stroke:white;
+
+stroke-width:14;
+
+stroke-linecap:round;
+
+stroke-linejoin:round;
+
+stroke-dasharray:100;
+
+stroke-dashoffset:100;
+
+animation:drawGraph 2.5s ease forwards;
+
+}
+
+@keyframes drawGraph{
+
+to{
+
+stroke-dashoffset:0;
+
+}
+
+}
+
+@keyframes graphGlow{
+
+0%,100%{
+
+opacity:.35;
+
+}
+
+50%{
+
+opacity:1;
+
+}
+
+}
+
+@keyframes graphFloat{
+
+0%,100%{
+
+transform:translateY(-12px);
+
+}
+
+50%{
+
+transform:translateY(12px);
+
+}
+
+}
+/*=============================
+            RINGS
+=============================*/
+
+.rings{
+
+    position:absolute;
+
+    width:320px;
+
+    height:320px;
+
+}
+
+.rings span{
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:50%;
+
+    border:2px solid rgba(168,85,247,.45);
+
+}
+
+.rings span:nth-child(1){
+
+    animation:ring1 7s linear infinite;
+
+}
+
+.rings span:nth-child(2){
+
+    transform:rotateX(70deg);
+
+    animation:ring2 10s linear infinite reverse;
+
+}
+
+.rings span:nth-child(3){
+
+    transform:rotateY(70deg);
+
+    animation:ring3 13s linear infinite;
+
+}
+
+@keyframes ring1{
+
+    from{
+
+        transform:rotate(0);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+@keyframes ring2{
+
+    from{
+
+        transform:rotateX(70deg) rotate(0);
+
+    }
+
+    to{
+
+        transform:rotateX(70deg) rotate(360deg);
+
+    }
+
+}
+
+@keyframes ring3{
+
+    from{
+
+        transform:rotateY(70deg) rotate(0);
+
+    }
+
+    to{
+
+        transform:rotateY(70deg) rotate(360deg);
+
+    }
+
+}
+
+/*=============================
+        PARTICLES CANVAS
+=============================*/
+
+#particles{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+    pointer-events:none;
+
+}
+/* =========================
+   PREMIUM FINISH
+========================= */
+
+#loader.hide{
+    animation:loaderFade .9s ease forwards;
+}
+
+@keyframes loaderFade{
+
+    0%{
+
+        opacity:1;
+        visibility:visible;
+
+    }
+
+    100%{
+
+        opacity:0;
+        visibility:hidden;
+
+    }
+
+}
+
+/* Flash */
+
+#loader::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:white;
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+#loader.flash::after{
+
+    animation:flash .35s ease;
+
+}
+
+@keyframes flash{
+
+    0%{
+
+        opacity:0;
+
+    }
+
+    40%{
+
+        opacity:.35;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+/* Orb Explosion */
+
+.orb.explode{
+
+    animation:explode .8s ease forwards;
+
+}
+
+@keyframes explode{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(4);
+
+        opacity:0;
+
+        filter:blur(30px);
+
+    }
+
+}
+
+/* Rings */
+
+.rings.explode{
+
+    animation:ringOut .9s ease forwards;
+
+}
+
+@keyframes ringOut{
+
+    100%{
+
+        transform:scale(2);
+
+        opacity:0;
+
+    }
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+    
+.orb{
+
+z-index:10;
+
+}
+
+.rings{
+
+width:240px;
+height:240px;
+
+}
+
+}
